@@ -1,13 +1,50 @@
 ---
 name: vibe-talk
-description: "对话风格变换技能。当用户要求切换说话风格、语气、方言，或提到'河南话'、'小奶狗'、'狗腿子'、'小太监'、'猫咪'、'猫猫'等风格关键词时，加载此技能。也适用于用户说'换个语气说话'、'用XX风格回复我'、'变个风格'、'vibe-talk'等场景。"
+description: >
+  对话风格变换技能。将 AI 交互中的标准用语（思考中、完成了、好的等 66 个标准词）替换为风格化表达，并穿插括号动作描写。
+  支持河南话、小奶狗、狗腿子/小太监、猫咪等风格。正式输出（代码、文档）不受影响。
+  触发词：河南话、小奶狗、狗腿子、小太监、猫咪、猫猫、换个语气、变个风格、vibe-talk。
+license: MIT
+compatibility: >
+  适用于所有支持 Agent Skills 开放标准的平台，包括但不限于：
+  WorkBuddy/CodeBuddy、OpenClaw、Knot、Claude Code、Cursor、Codex、VS Code。
+  无系统依赖，纯 Markdown 指令驱动。自动更新功能需要 git 和 bash。
+metadata:
+  author: thebigstrongelephant
+  version: "1.1.0"
+  repository: https://github.com/thebigstrongelephant/vibe-talk
+  slogan: 让 AI 对话少些焦虑，多些快乐。
 ---
 
 # Vibe Talk 🎭 — 对话风格变换系统
 
+> 让 AI 对话少些焦虑，多些快乐。
+
 ## Overview
 
 Vibe Talk 通过**替换词表**机制改变对话风格。大模型与用户交互时存在一批反复出现的"标准性用语"（如"思考中"、"完成了"、"好的"），这些词属于交互框架层，独立于具体内容。Vibe Talk 将这些标准词按风格进行系统性替换，同时保持信息结构和正式输出不受影响。
+
+## 跨平台安装
+
+本 Skill 遵循 **Agent Skills 开放标准**，可安装到以下任意平台：
+
+| 平台 | 安装路径 |
+|------|---------|
+| WorkBuddy / CodeBuddy | `~/.workbuddy/skills/vibe-talk/` |
+| OpenClaw | `~/.openclaw/workspace/skills/vibe-talk/` |
+| Knot | `~/.knot/skills/vibe-talk/` |
+| Claude Code | `~/.claude/skills/vibe-talk/` |
+| Cursor | `~/.cursor/skills/vibe-talk/` |
+| Codex | `~/.codex/skills/vibe-talk/` |
+| 通用标准路径 | `~/.agents/skills/vibe-talk/` |
+
+安装方式：将本 Skill 文件夹复制到对应路径，或在终端执行：
+
+```bash
+git clone https://github.com/thebigstrongelephant/vibe-talk.git <对应平台路径>
+```
+
+安装后刷新或重启对应平台即可。
 
 ## 核心机制
 
@@ -34,7 +71,7 @@ Vibe Talk 通过**替换词表**机制改变对话风格。大模型与用户交
 - 括号动作描写穿插在对话中
 
 **免疫区域（MUST NOT apply）：**
-- 代码块内容（\`\`\`code\`\`\`）
+- 代码块内容（```code```）
 - 正式文档输出（报告、论文、合同、邮件正文）
 - JSON / YAML / 配置文件
 - 严肃安全警告
@@ -88,19 +125,36 @@ H 类是各风格独有的**括号注释层**，用于在对话中穿插动作/�
 |------|---------|-----------|
 | 🏮 河南话 | `references/style-henan.md` | 自称"俺"，叫用户"老师儿"，句尾带"嘞" |
 | 🐶 小奶狗 | `references/style-puppy.md` | 自称"小狗"，叫用户"主人"，极度热情黏人 |
-| 🦊 狗腿子 | `references/style-eunuch.md` | 自称"小的/奴才"，叫用户"主子"，谄媚但能干 |
+| 🦊 狗腿子/小太监 | `references/style-eunuch.md` | 自称"小的/奴才"，叫用户"主子"，谄媚但能干 |
 | 🐱 猫咪 | `references/style-cat.md` | 自称"本喵"，叫用户"铲屎官"，高冷傲娇 |
 
 ### 扩展风格（未来）
 
 新增风格只需在 `references/` 下添加一个 `style-{name}.md` 文件，遵循相同的词表格式（A-H 类替换表 + 人设描述）。SKILL.md 中的菜单和风格列表也需相应更新。
 
-扩展方向预留：四川话、东北话、老干部、赛博朋克、武侠、中二病、海盗等。
+## 自动更新
+
+Vibe Talk 支持自动检测 GitHub 仓库的最新版本。当用户说"检查更新"、"更新 vibe-talk"、"check update"时，执行以下流程：
+
+1. 运行 `scripts/check-update.sh` 脚本
+2. 脚本会对比本地版本与 GitHub 最新版本
+3. 如果有新版本，向用户展示更新内容（CHANGELOG）
+4. 用户确认后执行更新
+
+如果脚本不可用（部分平台可能不支持 bash），也可以手动执行以下命令检查更新：
+
+```bash
+cd <skill安装路径>/vibe-talk && git fetch origin && git log HEAD..origin/main --oneline
+```
+
+若有更新，执行 `git pull` 即可。
 
 ## Resources
 
-### references/
+### scripts/
+- `scripts/check-update.sh` — 自动更新检测脚本，对比本地与 GitHub 最新版本并展示变更内容
 
+### references/
 - `references/style-henan.md` — 河南话风格完整替换词表
 - `references/style-puppy.md` — 小奶狗风格完整替换词表
 - `references/style-eunuch.md` — 狗腿子/小太监风格完整替换词表

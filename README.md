@@ -1,8 +1,10 @@
 # 🎭 Vibe Talk — AI 对话风格变换 Skill
 
-> 让你的 AI 助手说河南话、变小奶狗、当狗腿子、做高冷猫……正式输出不受影响，只改变"说话方式"。
+> **让 AI 对话少些焦虑，多些快乐。**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Agent Skills](https://img.shields.io/badge/Agent_Skills-Open_Standard-blue.svg)](https://agentskills.io)
+[![Version](https://img.shields.io/badge/version-1.1.0-green.svg)](https://github.com/thebigstrongelephant/vibe-talk/blob/main/CHANGELOG.md)
 
 ## ✨ 效果预览
 
@@ -24,40 +26,44 @@
 
 ## 📦 安装方式
 
-### 方式一：手动安装（推荐）
+本 Skill 遵循 **Agent Skills 开放标准**，可安装到多个平台：
 
-1. 下载本仓库（`Code` → `Download ZIP`，或 `git clone`）
-2. 将仓库内的文件放到以下路径：
-
-```
-~/.workbuddy/skills/vibe-talk/
-├── SKILL.md
-└── references/
-    ├── style-henan.md
-    ├── style-puppy.md
-    ├── style-eunuch.md
-    └── style-cat.md
-```
-
-3. 重启 WorkBuddy 或重新加载窗口
-
-### 方式二：一键命令安装
-
-在终端执行：
+### 方式一：Git Clone（推荐，支持自动更新）
 
 ```bash
+# WorkBuddy / CodeBuddy
 git clone https://github.com/thebigstrongelephant/vibe-talk.git ~/.workbuddy/skills/vibe-talk
+
+# OpenClaw
+git clone https://github.com/thebigstrongelephant/vibe-talk.git ~/.openclaw/workspace/skills/vibe-talk
+
+# Knot
+git clone https://github.com/thebigstrongelephant/vibe-talk.git ~/.knot/skills/vibe-talk
+
+# Claude Code
+git clone https://github.com/thebigstrongelephant/vibe-talk.git ~/.claude/skills/vibe-talk
+
+# Cursor
+git clone https://github.com/thebigstrongelephant/vibe-talk.git ~/.cursor/skills/vibe-talk
+
+# Codex
+git clone https://github.com/thebigstrongelephant/vibe-talk.git ~/.codex/skills/vibe-talk
 ```
 
-### 方式三：在 WorkBuddy 中安装
+### 方式二：下载 ZIP 手动安装
+
+1. 点击 `Code` → `Download ZIP`
+2. 解压后将 `vibe-talk` 文件夹放到对应平台的 skills 目录下
+3. 重启或刷新平台
+
+### 方式三：在 AI 对话中安装
 
 直接对 AI 说：
-
 > "帮我从 GitHub 安装 thebigstrongelephant/vibe-talk 这个 skill"
 
 ## 🚀 使用方法
 
-安装后，在任意 WorkBuddy 对话中说以下任何一句：
+安装后，在任意对话中说以下任何一句：
 
 | 说这句话 | 效果 |
 |---------|------|
@@ -67,6 +73,25 @@ git clone https://github.com/thebigstrongelephant/vibe-talk.git ~/.workbuddy/ski
 | `猫咪模式` / `猫猫模式` | 🐱 激活猫咪模式 |
 | `vibe-talk` | 🎭 显示风格选择菜单 |
 | `恢复正常` / `说人话` | ❌ 退出风格，回到标准模式 |
+
+## 🔄 自动更新
+
+使用 git clone 安装的用户，可以随时检查更新：
+
+**方法一：对 AI 说**
+> "检查 vibe-talk 更新" 或 "更新 vibe-talk"
+
+**方法二：运行脚本**
+```bash
+bash ~/.workbuddy/skills/vibe-talk/scripts/check-update.sh
+```
+
+**方法三：手动更新**
+```bash
+cd ~/.workbuddy/skills/vibe-talk && git pull
+```
+
+更新后会展示版本变更内容，详见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 📊 替换词表架构
 
@@ -82,6 +107,17 @@ git clone https://github.com/thebigstrongelephant/vibe-talk.git ~/.workbuddy/ski
 | F 不确定边界 | 我不太确定、我试试看… | 6 |
 | G 打招呼告别 | 你好、随时找我… | 5 |
 | H 动作描写 | 🆕 各风格独有的括号动作 | 8 |
+
+## 🌐 兼容平台
+
+| 平台 | 状态 |
+|------|------|
+| WorkBuddy / CodeBuddy | ✅ 已验证 |
+| OpenClaw | ✅ 兼容 |
+| Knot | ✅ 兼容 |
+| Claude Code | ✅ 兼容 |
+| Cursor | ✅ 兼容 |
+| Codex | ✅ 兼容 |
 
 ## 🎨 添加新风格
 
